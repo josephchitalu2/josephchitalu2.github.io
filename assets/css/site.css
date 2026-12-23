@@ -409,7 +409,7 @@ html[data-theme="dark"] .status-research { color: #c0a5ff; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-.founder-journey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.founder-journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
 .founder-journey article { padding-top: 13px; border-top: 1px solid var(--line-strong); }
 .founder-journey article > span { display: block; margin-bottom: 10px; color: var(--blue); font: 8px var(--mono); letter-spacing: .08em; }
 .founder-journey strong { display: block; margin-bottom: 6px; font-size: 11px; line-height: 1.4; }
