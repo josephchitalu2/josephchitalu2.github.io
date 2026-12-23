@@ -59,7 +59,10 @@ The homepage includes:
 - a light/dark theme switch with a safe storage fallback;
 - an interactive engineering-focus panel;
 - project filters with announced result counts;
-- a reduced-motion mode and visible keyboard focus.
+- a reduced-motion mode and visible keyboard focus;
+- a typed, browser-side Linux terminal with a bounded virtual filesystem, history and reset (no real shell execution);
+- a touch-, pointer- and keyboard-reactive engineering process map;
+- four genuine screenshot previews from Papino, CHAP, ZescoLoad-Track and Chitalu Industrial Research. CLI and lab projects stay illustration-led rather than being shown with invented graphical interfaces.
 
 The project pages and demos remain in their respective directories. Preserve their existing URLs and relative assets when changing the root page.
 

@@ -26,6 +26,7 @@ class PortfolioParser(HTMLParser):
         self.count_values = []
         self.project_buttons = []
         self.terminal_buttons = []
+        self.method_steps = []
         self.lens_buttons = []
         self._card_stack = []
 
@@ -59,6 +60,8 @@ class PortfolioParser(HTMLParser):
                 self.terminal_buttons.append(attrs["data-terminal-command"])
             if "data-lens" in attrs:
                 self.lens_buttons.append(attrs["data-lens"])
+        if "data-method-step" in attrs:
+            self.method_steps.append(attrs["data-method-step"])
 
     def handle_endtag(self, tag):
         if tag == "article" and self._card_stack:
@@ -102,17 +105,23 @@ for category, count in Counter(card["category"] for card in cards).items():
     require(marker in html, f"static project count for {category} should be {count}")
 require('data-count-for="all">11</span>' in html, "All work count must match all project cards")
 
-expected_commands = {"uname -s", "cat /etc/os-release", "ls ~/projects", "man 7 linux"}
-require(set(parser.terminal_buttons) == expected_commands, "Linux terminal command controls are incomplete")
-for command in expected_commands:
-    require(f'"{command}":' in js, f"Linux terminal command has no output mapping: {command}")
+expected_terminal_shortcuts = {"help", "ls ~/projects", "cat /etc/os-release", "free -h"}
+require(set(parser.terminal_buttons) == expected_terminal_shortcuts, "Linux terminal shortcuts are incomplete")
+require(set(parser.method_steps) == {"0", "1", "2", "3", "4"}, "interactive method map must contain five stages")
+terminal_js = (ROOT / "assets/js/interactive-terminal.js").read_text(encoding="utf-8")
+method_js = (ROOT / "assets/js/tactile-method.js").read_text(encoding="utf-8")
+require(all(token in terminal_js for token in ("commandHistory", "resolvePath", "terminal-reset", "Shell operators, pipes and command substitution are disabled")), "interactive safe terminal controller is incomplete")
+require("result.textContent = output" in terminal_js, "terminal output must use text-only rendering")
+require(all(token in method_js for token in ("pointerenter", "pointerdown", "ArrowRight", 'event.key === "Enter"', 'event.key === " "')), "tactile process-map interactions are incomplete")
 require(set(parser.lens_buttons) == {"security", "infrastructure", "software", "research"}, "studio focus controls are incomplete")
 
 for element_id in (
     "project-dialog", "project-dialog-title", "project-dialog-summary",
     "project-dialog-state", "project-dialog-focus", "project-dialog-evidence",
     "project-dialog-boundaries", "project-dialog-primary", "project-dialog-secondary",
-    "terminal-command", "terminal-output",
+    "linux-terminal-form", "terminal-input", "terminal-history", "terminal-cwd", "terminal-reset",
+    "method-diagram", "method-active-number", "method-active-position", "method-active-verb",
+    "method-active-title", "method-active-copy", "method-progress-fill",
 ):
     require(f'id="{element_id}"' in html, f"missing required interactive element: {element_id}")
 
@@ -121,6 +130,8 @@ for key in card_keys:
 
 require("founder-monogram" not in html, "old founder monogram is still present")
 require("linux-console" in html, "Linux founder panel is missing")
+require("linux-terminal-form" in html and "INTERACTIVE DEMO" in html, "typed Linux terminal is missing")
+require("method-diagram" in html and "Touch, hover" in html, "tactile engineering process map is missing")
 require("showModal()" in js and 'addEventListener("close"' in js, "project brief dialog is missing open/close handling")
 
 # Theme-shift and motion contracts: these interactions must remain present in future edits.
@@ -149,4 +160,14 @@ require(".hero {\n  isolation: isolate;" in css and ".system-visual::before" in 
 syntax = subprocess.run(["node", "--check", str(JS_PATH)], capture_output=True, text=True)
 require(syntax.returncode == 0, syntax.stderr.strip() or "portfolio JavaScript syntax check failed")
 
-print("PASS: portfolio anchors, assets, project cards, filters, Linux terminal, project briefs, shifting palettes, motion and JavaScript syntax")
+reference_css = (ROOT / "assets/css/tactile-upgrade.css").read_text(encoding="utf-8")
+project_images = re.findall(r'<img class="project-preview-image" src="([^"]+)" alt="([^"]+)"', html)
+expected_project_images = {"assets/project-previews/papino.jpg", "assets/project-previews/chap.jpg", "assets/project-previews/zesco-load-track.jpg", "assets/project-previews/industrial-research.jpg"}
+require({src for src, _ in project_images} == expected_project_images, "exactly four selected project screenshot previews must be present")
+require(all(alt.strip() for _, alt in project_images), "project screenshots need alternative text")
+require(all((ROOT / src).is_file() and (ROOT / src).stat().st_size > 2500 for src, _ in project_images), "a project screenshot is missing or unexpectedly small")
+require(".method-step:hover" in reference_css and ".method-step.is-active" in reference_css, "tactile method-stage styling is missing")
+require(".linux-terminal-form:focus-within" in reference_css and ".terminal-command-entry" in reference_css, "interactive terminal styling is missing")
+require("filter:blur(4px)" in reference_css and "prefers-reduced-motion:reduce" in reference_css, "pop-up motion or reduced-motion fallback is missing")
+
+print("PASS: anchors, assets, selected project previews, typed Linux terminal, tactile method map, project briefs, palettes, motion and JavaScript syntax")
