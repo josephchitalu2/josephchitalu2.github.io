@@ -5,7 +5,7 @@
   --surface-soft: #edf2fa;
   --ink: #02162e;
   --muted: #4a5876;
-  --subtle: #6f7e99;
+  --subtle: #596980;
   --line: rgba(2, 22, 46, .12);
   --line-strong: rgba(2, 22, 46, .22);
   --blue: #0050ff;
@@ -176,7 +176,7 @@ h1 em, .section-title em, .contact-title em, .standards-copy h3 em { color: var(
 .status-demo { color: var(--blue); background: var(--blue-soft); }
 .status-review { color: #936000; background: rgba(255,176,32,.16); }
 html[data-theme="dark"] .status-review { color: #ffca6b; }
-.status-research { color: #8c66d8; background: rgba(140,102,216,.12); }
+.status-research { color: #6843a8; background: rgba(140,102,216,.12); }
 html[data-theme="dark"] .status-research { color: #c0a5ff; }
 .status-design { color: var(--muted); background: var(--surface-soft); }
 .project-art { position: relative; min-height: 162px; display: grid; place-items: center; overflow: hidden; margin: 0 12px; border-radius: 5px; background: #0a1e3b; color: #fff; }
