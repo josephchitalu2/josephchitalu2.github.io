@@ -135,8 +135,16 @@ require(html.count("data-reveal") >= 20, "not enough elements are marked for scr
 require("IntersectionObserver" in js and '"motion-ready"' in js, "scroll reveal observer is missing")
 require("prefers-reduced-motion: reduce" in css and "prefers-reduced-motion" in js, "reduced-motion support is missing")
 require("is-revealed" in css and "is-revealed" in js, "scroll reveal state styles are missing")
-for animation in ("hero-glow-drift", "orbit-drift", "route-flow", "node-breathe", "core-pulse", "project-enter"):
+for animation in ("hero-glow-drift", "orbit-drift", "route-flow", "node-breathe", "core-pulse", "project-enter", "studio-orb-breathe"):
     require(f"@keyframes {animation}" in css, f"expected motion sequence is missing: {animation}")
+
+# Navigation and portfolio showcase interactions.
+require('id="scroll-progress-bar"' in html and ".scroll-progress" in css, "reading progress indicator is missing")
+require("updateReadingProgress" in js and 'addEventListener("scroll"' in js, "reading progress controller is missing")
+require('aria-current", "location"' in js and "is-current" in css, "active section navigation is missing")
+require("is-pointer-active" in js and "is-tilting" in js and ".project-card.is-tilting" in css, "pointer-aware project interaction is missing")
+require("data-reveal=\\"card\\"".replace("\\\\", "\\") in html, "project cards are not marked for scroll reveal")
+require(".hero {\n  isolation: isolate;" in css and ".system-visual::before" in css, "cinematic systems hero is missing")
 
 syntax = subprocess.run(["node", "--check", str(JS_PATH)], capture_output=True, text=True)
 require(syntax.returncode == 0, syntax.stderr.strip() or "portfolio JavaScript syntax check failed")
