@@ -9,7 +9,9 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "index.html"
 JS_PATH = ROOT / "assets/js/site.js"
+CSS_PATH = ROOT / "assets/css/site.css"
 html = HTML_PATH.read_text(encoding="utf-8")
+css = CSS_PATH.read_text(encoding="utf-8")
 js = JS_PATH.read_text(encoding="utf-8")
 
 class PortfolioParser(HTMLParser):
