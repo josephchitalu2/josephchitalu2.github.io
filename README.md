@@ -43,6 +43,7 @@ Run from the repository root:
 
 ```bash
 python3 scripts/check_repo.py
+python3 scripts/check_portfolio.py
 node --check assets/js/site.js
 node --test cyber-hygiene/tests/*.test.cjs
 node --test cyber-hygiene-extension/tests/*.test.cjs
