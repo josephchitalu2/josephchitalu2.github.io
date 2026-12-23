@@ -441,3 +441,34 @@ html[data-theme="dark"] .art-industrial > span { color: #f1f6f7; }
     animation: none !important;
   }
 }
+
+@media (max-width: 640px) {
+  .header-inner {
+    min-height: 68px;
+    gap: 8px;
+  }
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .brand-mark {
+    width: 126px;
+    height: 39px;
+    padding-inline: 5px;
+  }
+  .brand-caption { display: none; }
+  .nav-toggle, .theme-toggle {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .palette-toggle {
+    width: 36px;
+    min-height: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    padding: 0;
+  }
+  .palette-name { display: none; }
+  .palette-orb { width: 15px; height: 15px; }
+}
