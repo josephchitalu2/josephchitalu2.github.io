@@ -427,3 +427,162 @@ html[data-theme="dark"] .status-research { color: #c0a5ff; }
 
 .standards-list strong a { color: inherit; text-decoration: none; }
 .standards-list strong a:hover { color: #7fa6ff; text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Founder Linux terminal */
+.founder-aside { display: block; }
+.linux-console {
+  width: min(100%, 430px);
+  overflow: hidden;
+  margin-top: 42px;
+  color: #e8f0ff;
+  background: #06162b;
+  border: 1px solid rgba(127,166,255,.34);
+  border-radius: 12px;
+  box-shadow: 0 22px 58px rgba(2,22,46,.18);
+  animation: terminal-arrive .7s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes terminal-arrive {
+  from { opacity: 0; transform: translateY(17px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.linux-console-bar {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border-bottom: 1px solid rgba(156,176,206,.18);
+  background: #0a2040;
+  color: #dce8ff;
+  font: 9px var(--mono);
+}
+.linux-window-dots { display: flex; gap: 5px; margin-right: 3px; }
+.linux-window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #ff6b62; }
+.linux-window-dots i:nth-child(2) { background: #ffbf4d; }
+.linux-window-dots i:nth-child(3) { background: #52c98b; }
+.linux-session-label { margin-left: auto; color: #7fa6ff; font-size: 7px; letter-spacing: .08em; }
+.linux-terminal-screen { min-height: 150px; padding: 18px 17px 13px; background: radial-gradient(ellipse at 15% 5%, rgba(0,80,255,.12), transparent 55%); }
+.linux-terminal-prompt { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; color: #dce8ff; font: 10px/1.7 var(--mono); }
+.linux-terminal-prompt span { color: #65d7a2; }
+.linux-terminal-prompt b { color: #7fa6ff; font-weight: 600; }
+.linux-terminal-prompt code { color: #fff; font: inherit; }
+.linux-terminal-screen pre {
+  min-height: 48px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 7px 0 9px;
+  color: #b9d4ff;
+  font: 10px/1.7 var(--mono);
+}
+.linux-terminal-screen pre::after {
+  content: "_";
+  display: inline-block;
+  margin-left: 3px;
+  color: #ffb020;
+  animation: terminal-cursor 1.1s steps(2, start) infinite;
+}
+@keyframes terminal-cursor { to { visibility: hidden; } }
+.linux-terminal-note { margin: 0; color: #7891b6; font: 8px/1.6 var(--mono); }
+.linux-command-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; padding: 0 12px 13px; }
+.linux-command {
+  min-height: 43px;
+  padding: 7px 8px;
+  border: 1px solid rgba(127,166,255,.22);
+  border-radius: 4px;
+  background: rgba(14,42,79,.75);
+  color: #9cb0ce;
+  font: 8px var(--mono);
+  cursor: pointer;
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+.linux-command:hover, .linux-command[aria-pressed="true"] {
+  color: #fff;
+  border-color: #5488f5;
+  background: #16417f;
+}
+.linux-distros { padding: 11px 13px 13px; border-top: 1px solid rgba(156,176,206,.16); }
+.linux-distros > span { display: block; margin-bottom: 9px; color: #7891b6; font: 7px var(--mono); letter-spacing: .12em; }
+.linux-distros > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.linux-distros b { padding: 4px 6px; border: 1px solid rgba(127,166,255,.2); border-radius: 3px; color: #c3d3ec; background: rgba(255,255,255,.035); font: 7px var(--mono); font-weight: 500; }
+.founder-aside .founder-caption { margin-top: 15px; }
+
+/* Interactive project briefs */
+.project-details-trigger {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.project-details-trigger:hover { color: var(--blue); }
+.project-details-trigger span { color: var(--blue); transition: transform .16s ease; }
+.project-details-trigger:hover span { transform: translate(2px,-2px); }
+.project-dialog {
+  width: min(760px, calc(100vw - 30px));
+  max-width: none;
+  max-height: min(85vh, 860px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 100px rgba(0,0,0,.35);
+}
+.project-dialog::backdrop { background: rgba(2,12,28,.68); backdrop-filter: blur(5px); }
+.project-dialog[open] { animation: dialog-enter .22s ease-out both; }
+@keyframes dialog-enter { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.project-dialog-shell { padding: clamp(20px,4vw,36px); }
+.project-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.project-dialog-kicker { color: var(--blue); font: 9px var(--mono); letter-spacing: .1em; }
+.project-dialog-close { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; color: var(--ink); font-size: 10px; cursor: pointer; }
+.project-dialog-close span { font-size: 19px; line-height: 1; }
+.project-dialog-heading { padding: 25px 0 19px; }
+.project-dialog-heading .project-type { margin-bottom: 8px; }
+.project-dialog-heading h2 { margin: 0 0 10px; font-size: clamp(27px,5vw,42px); line-height: 1.1; letter-spacing: -.05em; }
+.project-dialog-summary { max-width: 650px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.project-dialog-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.project-dialog-facts article { padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-soft); }
+.project-dialog-facts article > span { color: var(--blue); font: 8px var(--mono); letter-spacing: .08em; }
+.project-dialog-facts h3 { margin: 9px 0 6px; font-size: 13px; }
+.project-dialog-facts p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+.project-dialog-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.project-dialog-actions [hidden] { display: none !important; }
+.project-dialog-footnote { margin: 17px 0 0; color: var(--subtle); font-size: 9px; line-height: 1.6; }
+
+/* Deliberate transitions: filtered cards move once; no decorative constant motion. */
+.project-card { transition: opacity .2s ease, transform .2s ease, border-color .18s ease, box-shadow .18s ease; }
+.project-card.is-filtering-out { opacity: 0; transform: translateY(8px) scale(.99); pointer-events: none; }
+.project-card.is-filtering-in { animation: project-enter .24s ease-out both; }
+@keyframes project-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+.studio-console .node { opacity: .55; transition: opacity .2s ease, filter .2s ease; }
+.studio-console .node.is-active { opacity: 1; filter: drop-shadow(0 0 7px rgba(127,166,255,.7)); }
+.studio-console.is-activating .route-dash { animation: route-trace .75s ease-out; }
+@keyframes route-trace { from { stroke-dashoffset: 36; opacity: .25; } to { stroke-dashoffset: 0; opacity: .8; } }
+@media (max-width: 960px) {
+  .founder-aside { display: block; }
+  .linux-console { width: min(100%, 480px); margin-top: 20px; }
+}
+@media (max-width: 640px) {
+  .linux-console { width: 100%; margin-top: 17px; }
+  .linux-session-label { font-size: 6px; }
+  .linux-terminal-screen { min-height: 140px; padding: 15px 13px 11px; }
+  .project-dialog-facts { grid-template-columns: 1fr; }
+  .project-dialog-shell { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linux-console, .linux-terminal-screen pre::after, .project-card.is-filtering-in,
+  .project-dialog[open], .studio-console.is-activating .route-dash {
+    animation: none !important;
+  }
+  .project-card, .linux-command, .project-details-trigger span, .studio-console .node { transition: none !important; }
+}
