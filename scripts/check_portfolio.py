@@ -131,7 +131,7 @@ require(all(f'key: "{key}"' in js for key in palettes), "palette controller is m
 require('localStorage.setItem("cs-palette"' in js, "palette preference is not persisted")
 require(all(f'html[data-palette="{key}"]' in css for key in palettes), "a palette stylesheet is missing")
 require("@property --blue" in css, "accent colour is not registered for smooth interpolation")
-require(css.count("data-reveal") >= 20, "not enough elements are marked for scroll reveal")
+require(html.count("data-reveal") >= 20, "not enough elements are marked for scroll reveal")
 require("IntersectionObserver" in js and '"motion-ready"' in js, "scroll reveal observer is missing")
 require("prefers-reduced-motion: reduce" in css and "prefers-reduced-motion" in js, "reduced-motion support is missing")
 require("is-revealed" in css and "is-revealed" in js, "scroll reveal state styles are missing")
