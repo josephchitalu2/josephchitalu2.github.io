@@ -66,6 +66,43 @@
     themeButton.setAttribute("aria-label", current === "dark" ? "Switch to light theme" : "Switch to dark theme");
   }
 
+  /* Reading progress and active navigation state. */
+  const progressBar = document.querySelector("#scroll-progress-bar");
+  let progressFrame = 0;
+  function updateReadingProgress() {
+    progressFrame = 0;
+    if (!progressBar) return;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    progressBar.style.transform = `scaleX(${progress})`;
+  }
+  function requestProgressUpdate() {
+    if (!progressFrame) progressFrame = window.requestAnimationFrame(updateReadingProgress);
+  }
+  window.addEventListener("scroll", requestProgressUpdate, { passive: true });
+  window.addEventListener("resize", requestProgressUpdate, { passive: true });
+  requestProgressUpdate();
+
+  const sectionLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  const sectionTargets = sectionLinks
+    .map((link) => ({ link, target: document.getElementById(link.getAttribute("href").slice(1)) }))
+    .filter((item) => item.target);
+  if ("IntersectionObserver" in window && sectionTargets.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const current = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))[0];
+      if (!current) return;
+      sectionTargets.forEach(({ link, target }) => {
+        const active = target === current.target;
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+        link.classList.toggle("is-current", active);
+      });
+    }, { rootMargin: "-28% 0px -62% 0px", threshold: 0 });
+    sectionTargets.forEach(({ target }) => sectionObserver.observe(target));
+  }
+
   function closeNavigation() {
     if (!navButton || !nav) return;
     nav.classList.remove("is-open");
@@ -207,6 +244,31 @@
   }
 
   let filterRevision = 0;
+
+  /* Subtle pointer spotlight and restrained tilt on devices with a fine pointer. */
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reducedMotion) {
+    projectCards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const bounds = card.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const x = Math.min(100, Math.max(0, ((event.clientX - bounds.left) / bounds.width) * 100));
+        const y = Math.min(100, Math.max(0, ((event.clientY - bounds.top) / bounds.height) * 100));
+        const tiltX = ((x - 50) / 50) * 1.15;
+        const tiltY = ((50 - y) / 50) * 1.15;
+        card.style.setProperty("--pointer-x", `${x}%`);
+        card.style.setProperty("--pointer-y", `${y}%`);
+        card.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+        card.classList.add("is-pointer-active", "is-tilting");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-pointer-active", "is-tilting");
+        card.style.removeProperty("--tilt-x");
+        card.style.removeProperty("--tilt-y");
+      });
+    });
+  }
 
   function countProjects(filter) {
     return projectCards.filter((card) => filter === "all" || card.dataset.category === filter).length;
