@@ -50,7 +50,7 @@ node --test cyber-hygiene-extension/tests/*.test.cjs
 (cd zesco-load-track && node check.cjs)
 ```
 
-The repository checker checks local references and JavaScript syntax. The project test suites cover selected logic and behaviours. They do not replace browser testing, screen-reader review, real device testing or a security assessment.
+The repository checkers validate local references, portfolio interaction contracts and JavaScript syntax. The project test suites cover selected logic and behaviours. They do not replace browser testing, screen-reader review, real device testing or a security assessment.
 
 ## Portfolio interface
 
