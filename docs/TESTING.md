@@ -14,25 +14,28 @@ node --test cyber-hygiene-extension/tests/*.test.cjs
 
 The repository checker and JavaScript syntax check do not simulate a browser. Verify the actual page at desktop and narrow widths before publishing.
 
-1. Load the homepage at a desktop width and at 360–390 px. Confirm the logo, hero diagram, project cards and footer fit without horizontal scrolling.
-2. Open the mobile navigation with the keyboard and pointer. Confirm `aria-expanded` changes, links navigate, and Escape closes the menu.
-3. Use the theme control. Confirm both themes remain readable after refresh and that the site still renders when local storage is unavailable.
-4. Use each engineering-focus control. The heading and explanatory copy should update and the selected button should expose `aria-pressed="true"`.
-5. Use every project filter. Only matching cards should remain visible, the result count should update, and keyboard focus should remain visible.
-6. Navigate the whole page using Tab and Shift+Tab. Confirm the skip link, links and buttons have visible focus and no interactive element is unreachable.
-7. Enable the operating system's reduced-motion preference. The page should not depend on animation to communicate meaning.
-8. Confirm all external repository and demonstration links open the intended destinations.
+1. Load the homepage at desktop, tablet and 360–390 px. Confirm the brand mark, hero systems map, terminal panel, project cards and footer fit without horizontal scrolling.
+2. Open mobile navigation with keyboard and pointer. Confirm `aria-expanded` changes, links navigate, and Escape closes the menu.
+3. Switch light and dark themes. Confirm both remain legible after refresh and the site renders when local storage is unavailable.
+4. Select all four engineering-focus tabs. Confirm the explanatory copy and matching systems-map node update together.
+5. In the founder section, select each preset Linux command. Confirm command and output change, the active command is announced through its selected state, and the note makes clear that the terminal is simulated and executes nothing on the visitor's device.
+6. Select All work, Security, Infrastructure, Software and Research. Confirm category counts match visible cards, the result sentence names the selected category, rapid filter changes do not leave stale cards hidden, and reduced-motion preference removes transitions.
+7. Open the brief for every project card. Confirm title, category, current state, focus, evidence, boundaries and links match the selected card. Close with the button, Escape and backdrop; focus should return to the button that opened the brief.
+8. Navigate the whole page using Tab and Shift+Tab. Confirm the skip link, navigation, terminal commands, filters, project detail buttons and dialog close control have visible focus.
+9. Enable the operating system's reduced-motion preference. The page should remain understandable without animation.
+10. Confirm all external repository, standards and demonstration links open the intended destinations.
 
 ## Project-specific coverage
 
 | Check | Coverage |
 | --- | --- |
-| Repository checker | Local HTML/Markdown links, referenced CSS assets, external-script and inline-JavaScript syntax |
+| Repository checker | Local HTML/Markdown links, referenced CSS assets and JavaScript syntax |
+| Portfolio interactions | Linux command tour, focus selector, project filters and accessible project briefs require browser QA |
 | Cyber Hygiene tests | Navigation, auth return destination, vault setup, credential CRUD, encryption persistence, rejected wrong passphrases and locking |
 | Extension tests | Local hashing, mocked range API, TLS summaries and mocked Firefox permission/message behaviour |
 | Power checks | Load thresholds, runtime arithmetic, input validation, appliance actions and local persistence |
 
-These automated checks do not prove browser layout, native permission prompts, real TLS delivery or network-service availability.
+Automated checks do not prove browser layout, screen-reader usability, native permission prompts, real TLS delivery or network-service availability.
 
 ## Manual project checks
 
