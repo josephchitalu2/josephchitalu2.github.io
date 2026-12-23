@@ -12,7 +12,7 @@ node --test cyber-hygiene-extension/tests/*.test.cjs
 
 ## Portfolio interaction checks
 
-The repository checker and JavaScript syntax check do not simulate a browser. Verify the actual page at desktop and narrow widths before publishing.
+The repository checker and portfolio contract checker do not simulate a browser. Verify the actual page at desktop and narrow widths before publishing.
 
 1. Load the homepage at desktop, tablet and 360–390 px. Confirm the brand mark, hero systems map, terminal panel, project cards and footer fit without horizontal scrolling.
 2. Open mobile navigation with keyboard and pointer. Confirm `aria-expanded` changes, links navigate, and Escape closes the menu.
