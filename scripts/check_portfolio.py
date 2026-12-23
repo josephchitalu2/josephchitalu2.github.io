@@ -121,7 +121,22 @@ require("founder-monogram" not in html, "old founder monogram is still present")
 require("linux-console" in html, "Linux founder panel is missing")
 require("showModal()" in js and 'addEventListener("close"' in js, "project brief dialog is missing open/close handling")
 
+# Theme-shift and motion contracts: these interactions must remain present in future edits.
+palettes = {"cobalt", "aurora", "violet", "ember"}
+require('data-palette="cobalt"' in html, "default palette is missing")
+require("class=" + chr(34) + "palette-toggle" in html, "palette shift control is missing")
+require(all(f'key: "{key}"' in js for key in palettes), "palette controller is missing a palette")
+require('localStorage.setItem("cs-palette"' in js, "palette preference is not persisted")
+require(all(f'html[data-palette="{key}"]' in css for key in palettes), "a palette stylesheet is missing")
+require("@property --blue" in css, "accent colour is not registered for smooth interpolation")
+require(css.count("data-reveal") >= 20, "not enough elements are marked for scroll reveal")
+require("IntersectionObserver" in js and '"motion-ready"' in js, "scroll reveal observer is missing")
+require("prefers-reduced-motion: reduce" in css and "prefers-reduced-motion" in js, "reduced-motion support is missing")
+require("is-revealed" in css and "is-revealed" in js, "scroll reveal state styles are missing")
+for animation in ("hero-glow-drift", "orbit-drift", "route-flow", "node-breathe", "core-pulse", "project-enter"):
+    require(f"@keyframes {animation}" in css, f"expected motion sequence is missing: {animation}")
+
 syntax = subprocess.run(["node", "--check", str(JS_PATH)], capture_output=True, text=True)
 require(syntax.returncode == 0, syntax.stderr.strip() or "portfolio JavaScript syntax check failed")
 
-print("PASS: portfolio anchors, assets, image text, project cards, filters, Linux terminal, project briefs and JavaScript syntax")
+print("PASS: portfolio anchors, assets, project cards, filters, Linux terminal, project briefs, shifting palettes, motion and JavaScript syntax")
