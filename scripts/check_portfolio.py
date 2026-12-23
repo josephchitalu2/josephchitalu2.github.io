@@ -115,7 +115,7 @@ for element_id in (
     require(f'id="{element_id}"' in html, f"missing required interactive element: {element_id}")
 
 for key in card_keys:
-    require(re.search(rf'(?m)^\\s*(?:"{re.escape(key)}"|{re.escape(key)})\\s*:\\s*\\{{', js), f"project brief missing from interaction controller: {key}")
+    require(re.search(rf'(?m)^\s*(?:"{re.escape(key)}"|{re.escape(key)})\s*:\s*\{{', js), f"project brief missing from interaction controller: {key}")
 
 require("founder-monogram" not in html, "old founder monogram is still present")
 require("linux-console" in html, "Linux founder panel is missing")
