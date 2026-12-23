@@ -424,3 +424,6 @@ html[data-theme="dark"] .status-research { color: #c0a5ff; }
   .filter-button { padding-inline: 9px; }
   .project-links { gap: 8px 14px; }
 }
+
+.standards-list strong a { color: inherit; text-decoration: none; }
+.standards-list strong a:hover { color: #7fa6ff; text-decoration: underline; text-underline-offset: 3px; }
