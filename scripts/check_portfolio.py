@@ -143,7 +143,7 @@ require('id="scroll-progress-bar"' in html and ".scroll-progress" in css, "readi
 require("updateReadingProgress" in js and 'addEventListener("scroll"' in js, "reading progress controller is missing")
 require('aria-current", "location"' in js and "is-current" in css, "active section navigation is missing")
 require("is-pointer-active" in js and "is-tilting" in js and ".project-card.is-tilting" in css, "pointer-aware project interaction is missing")
-require("data-reveal=\\"card\\"".replace("\\\\", "\\") in html, "project cards are not marked for scroll reveal")
+require('data-reveal="card"' in html, "project cards are not marked for scroll reveal")
 require(".hero {\n  isolation: isolate;" in css and ".system-visual::before" in css, "cinematic systems hero is missing")
 
 syntax = subprocess.run(["node", "--check", str(JS_PATH)], capture_output=True, text=True)
