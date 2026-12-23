@@ -3,8 +3,48 @@
 
   const root = document.documentElement;
   const themeButton = document.querySelector(".theme-toggle");
+  const paletteButton = document.querySelector(".palette-toggle");
   const navButton = document.querySelector(".nav-toggle");
   const nav = document.querySelector("#primary-nav");
+  const palettes = [
+    { key: "cobalt", label: "COBALT", name: "Cobalt" },
+    { key: "aurora", label: "AURORA", name: "Aurora" },
+    { key: "violet", label: "VIOLET", name: "Violet" },
+    { key: "ember", label: "EMBER", name: "Ember" }
+  ];
+
+  function updatePaletteControl(key) {
+    if (!paletteButton) return;
+    const palette = palettes.find((item) => item.key === key) || palettes[0];
+    const label = `Shift accent palette. Current palette: ${palette.name}. Activate to move to the next palette.`;
+    paletteButton.setAttribute("aria-label", label);
+    paletteButton.setAttribute("title", `Accent palette: ${palette.name}. Click to shift.`);
+    const name = paletteButton.querySelector(".palette-name");
+    if (name) name.textContent = palette.label;
+  }
+
+  function setPalette(key, animate = true) {
+    const next = palettes.some((item) => item.key === key) ? key : "cobalt";
+    root.dataset.palette = next;
+    updatePaletteControl(next);
+    if (paletteButton && animate) {
+      paletteButton.classList.remove("is-shifting");
+      void paletteButton.offsetWidth;
+      paletteButton.classList.add("is-shifting");
+      window.setTimeout(() => paletteButton.classList.remove("is-shifting"), 720);
+    }
+    try { localStorage.setItem("cs-palette", next); }
+    catch (error) { /* The palette still changes for this page view. */ }
+  }
+
+  if (paletteButton) {
+    updatePaletteControl(root.dataset.palette || "cobalt");
+    paletteButton.addEventListener("click", () => {
+      const currentIndex = palettes.findIndex((item) => item.key === root.dataset.palette);
+      const next = palettes[(currentIndex + 1 + palettes.length) % palettes.length];
+      setPalette(next.key);
+    });
+  }
 
   function setTheme(theme) {
     const next = theme === "dark" ? "dark" : "light";
@@ -126,6 +166,9 @@
     if (!Object.prototype.hasOwnProperty.call(terminalExamples, command) || !terminalCommand || !terminalOutput) return;
     terminalCommand.textContent = command;
     terminalOutput.textContent = terminalExamples[command];
+    terminalOutput.classList.remove("is-updating");
+    void terminalOutput.offsetWidth;
+    terminalOutput.classList.add("is-updating");
     terminalButtons.forEach((button) => {
       const active = button.dataset.terminalCommand === command;
       button.classList.toggle("is-active", active);
@@ -143,6 +186,26 @@
   const projectCards = Array.from(document.querySelectorAll(".project-card[data-category]"));
   const filterStatus = document.querySelector("#filter-status");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Reveal page sections as they enter view; content stays visible without JS or with reduced motion. */
+  const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (!reducedMotion && "IntersectionObserver" in window && revealItems.length) {
+    root.classList.add("motion-ready");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
+
+    revealItems.forEach((item) => {
+      const delay = Math.min(4, Math.max(0, Number(item.dataset.revealDelay) || 0));
+      item.style.setProperty("--reveal-delay", `${delay * 85}ms`);
+      revealObserver.observe(item);
+    });
+  }
+
   let filterRevision = 0;
 
   function countProjects(filter) {
