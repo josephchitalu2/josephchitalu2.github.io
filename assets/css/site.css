@@ -598,6 +598,7 @@ html[data-theme="dark"] .status-research { color: #c0a5ff; }
 
 
 /* Palette system: one studio identity, four accent moods, both light and dark. */
+html[data-palette="cobalt"] { --blue: #0050ff; --blue-solid: #0050ff; --palette-secondary: #7fa6ff; }
 html[data-palette="aurora"] { --blue: #007b78; --blue-solid: #006b69; --palette-secondary: #65d9c8; }
 html[data-palette="violet"] { --blue: #7352c8; --blue-solid: #6241b5; --palette-secondary: #b6a0ff; }
 html[data-palette="ember"] { --blue: #ae590e; --blue-solid: #a04c08; --palette-secondary: #ffc078; }
