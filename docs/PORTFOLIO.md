@@ -2,48 +2,72 @@
 
 ## Structure
 
-The root `index.html` is the personal portfolio. Buildless projects are served from subdirectories; their HTML, scripts, styles and assets must retain their relative paths. There is no server-side application here.
+The root `index.html` is the Chitalu Software Solutions studio portfolio and founder profile. The site is static and buildless.
 
 | Content | Source |
 | --- | --- |
-| Profile, experience, skills, project cards and contact | `index.html` |
+| Studio positioning, capabilities, selected work and founder story | `index.html` |
+| Responsive layout, colour tokens and light/dark themes | `assets/css/site.css` |
+| Navigation, theme switch, focus selector and project filtering | `assets/js/site.js` |
+| Original studio logo | `assets/chitalu-software-solutions.png` |
 | Cyber Hygiene | `cyber-hygiene/` |
 | Firefox companion | `cyber-hygiene-extension/` |
 | Power simulator | `zesco-load-track/` |
-| Space game | `games/starbound-drift/index.html` |
-| Downloadable IMS snapshot | `downloads/ims.py` |
+| Starbound Drift | `games/starbound-drift/` |
 
-## Preview and checks
+## Local preview and checks
 
-Serve the repository root using the command in [README](../README.md), then follow [TESTING](TESTING.md). The contact form opens a `mailto:` draft in the visitor's email application; the visitor must send it. There is no email-delivery backend.
+Serve the repository root using the command in [README](../README.md), then follow [TESTING](TESTING.md).
 
-## Deployment
+The portfolio has no server-side contact form. Contact links open an email draft; the visitor must review and send it. Do not describe this as server-delivered messaging.
 
-GitHub Pages publishes the site. Before changing publishing settings, check the source branch and folder under **Settings → Pages**. The [Cyber Hygiene walkthrough](../cyber-hygiene/WALKTHROUGH.md) covers the Add account flow and other features to verify after a release.
+## Project catalogue: source of truth
 
-1. Make a focused branch and run the documented checks.
-2. Open a pull request describing behaviour, validation and limitations.
-3. Merge after review and watch the **pages build and deployment** Actions run.
-4. Check the public portfolio and changed project paths after it succeeds.
+Keep descriptions and maturity labels aligned with each project's default branch and latest reviewed release.
 
-A browser can retain old assets. Bump query-string asset versions when changing the buildless Cyber Hygiene scripts, and use a hard refresh for verification. Never clear site data as a routine update step: it contains users' local records and vaults.
+- **Working tool / demonstration** means a described capability can be exercised. It does not imply production deployment, independent security review or operational support.
+- **Hosted demonstration** means a hosted link exists. Check it before describing it as available.
+- **Prototype in review** means the implementation is not yet released on the default branch.
+- **Research programme** means scope, protocol or planned studies; it does not claim completed fieldwork.
+- **Design baseline** means requirements and architecture exist without a working application.
+
+Link each project to its actual source, guide, demo or review. Do not use generic profile links for missing repositories. Remove or revise entries when the source status changes.
+
+## Preview and release workflow
+
+1. Create a focused branch and make the page or content change.
+2. Run the repository checks and project-specific tests.
+3. Open a pull request with desktop and mobile screenshots, changed behaviour, evidence and known limitations.
+4. Review the diff and confirm that the project statuses and external links are current.
+5. Merge after review, watch the GitHub Pages build and deployment, then inspect the live homepage and any changed project paths.
+
+GitHub Pages publishes the configured source branch. Do not change Pages settings or deploy a preview over the public site as part of ordinary feature work.
+
+A browser can retain old assets. Use a hard refresh for verification. Never clear site data as a routine update step: it may contain project-local records and vault data.
+
+## Brand rules
+
+- Reuse `assets/chitalu-software-solutions.png` exactly as supplied.
+- Keep the electric-blue and ink-navy palette consistent.
+- Do not recolour, rotate, stretch or redraw the original logo.
+- Keep client brands independent. Chitalu branding should not replace a client's identity.
+- Avoid remote fonts, scripts and image dependencies unless there is a documented reason.
+- Support keyboard navigation, visible focus, reduced motion and narrow screens.
+
+## Claims and standards
+
+The portfolio can identify frameworks used as references, but must not imply certification, formal accreditation or comprehensive compliance without independently verified evidence. A passing automated test suite is not a substitute for manual browser, accessibility, performance or security testing.
+
+Keep the founder biography current and factual. Do not publish confidential client evidence, private assessment details, secrets or personal contact information beyond the approved public channels.
 
 ## Distribution copies
 
-The [inventory download workflow](../.github/workflows/sync-ims.yml) checks the canonical inventory CLI every Monday at 19:15 Africa/Lusaka and supports a manual run from Actions. When the files differ, it runs the inventory tests and copies that exact source revision to `downloads/ims.py`. Commits use the GitHub Actions bot identity. A matching file leaves the repository untouched. If branch rules reject a push, review the Actions log and sync the tested file through a pull request.
+The inventory download workflow synchronizes `downloads/ims.py` from the canonical inventory repository after its checks pass. Review the workflow result and public file after deployment.
 
-GitHub Pages branch publishing may wait for a normal maintainer push after an automated commit. Check the public download after the next Pages deployment. Regenerate `downloads/cyber-hygiene-extension.zip` when changing distributed extension files and compare its contents with the source before publishing.
-
-## Project descriptions
-
-Link project cards to their exact source, guide or demo. For work without public source, say so instead of using a generic profile link labelled GitHub. Keep completed work, working features and planned improvements distinct. Update public biography details only from the maintainer's information.
-
-## Repository separation
-
-Cyber Hygiene currently shares this repository and Pages origin. A standalone repository and history extraction are planned. Until that migration is published, this folder remains the live source. Preserve the working URL and do not remove its files before a verified replacement is deployed.
-
-Separate repositories improve ownership, issue tracking and releases. They do not isolate browser storage on GitHub Pages: projects under the same `josephchitalu2.github.io` origin share its storage boundary. Moving domains would require a separate data-migration design.
+Regenerate `downloads/cyber-hygiene-extension.zip` when changing distributed extension files and compare its contents with the source before publishing.
 
 ## Related Chitalu repositories
 
-[Business Automation](https://github.com/josephchitalu2/chitalu-business-automation), [Security Operations](https://github.com/josephchitalu2/chitalu-security-operations) and [Analysis Lab](https://github.com/josephchitalu2/chitalu-analysis-lab) now have separate repositories. Their existence does not migrate the existing Pages applications. The IMS download is synchronized with the current canonical CLI source, including its brand and regression fixes.
+The studio's wider engineering work is maintained in separate repositories, including [Chitalu Cyber Lab](https://github.com/josephchitalu2/chitalu-cyber-lab), [Security Operations](https://github.com/josephchitalu2/chitalu-security-operations), [Analysis Lab](https://github.com/josephchitalu2/chitalu-analysis-lab), [Enterprise Network Lab](https://github.com/josephchitalu2/chitalu-enterprise-network-lab), [Systems Resilience Lab](https://github.com/josephchitalu2/chitalu-systems-resilience-lab), [Business Automation](https://github.com/josephchitalu2/chitalu-business-automation) and [Industrial Research](https://github.com/josephchitalu2/chitalu-industrial-research).
+
+Separate repositories support distinct ownership and release histories. They do not automatically change this GitHub Pages site's storage origin or migrate application data.
