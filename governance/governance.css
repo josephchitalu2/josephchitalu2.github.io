@@ -1,0 +1,64 @@
+/* Public governance page: inherits the studio design tokens and logo. */
+.governance-page .header-inner{min-height:76px}
+.governance-nav{gap:clamp(12px,1.6vw,23px)}
+.governance-hero{padding:94px 0 88px;overflow:hidden;background:radial-gradient(circle at 85% 20%,var(--blue-soft),transparent 38%),var(--paper)}
+.governance-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,.55fr);gap:clamp(42px,8vw,110px);align-items:center}
+.governance-kicker{margin:0 0 14px;color:var(--muted);font:700 10px var(--mono);letter-spacing:.13em}
+.governance-hero h1{margin:0;font-size:clamp(48px,7vw,86px);line-height:.99;letter-spacing:-.067em}
+.governance-hero h1 em{color:var(--blue);font-style:normal}
+.governance-lede{max-width:700px;margin:25px 0 0;color:var(--muted);font-size:clamp(17px,2vw,21px);line-height:1.7}
+.governance-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.governance-stamp{display:grid;justify-items:start;gap:13px;padding:28px;border:1px solid var(--line-strong);border-radius:13px;background:var(--surface);box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.stamp-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:8px;background:#061b38;color:#fff;font:800 13px var(--mono)}
+.governance-stamp>strong{font-size:19px;line-height:1.2;letter-spacing:-.03em}
+.governance-stamp small{color:var(--blue);font:700 8px var(--mono);letter-spacing:.1em}
+.stamp-line{width:100%;height:1px;background:var(--line)}
+.governance-stamp p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.governance-principles,.governance-ai-section,.governance-client-section{padding:90px 0}
+.governance-section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.55fr);gap:32px;align-items:end;margin-bottom:35px}
+.governance-section-heading .eyebrow{margin-bottom:16px}
+.governance-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.governance-card{min-height:220px;padding:20px;border:1px solid var(--line);border-radius:11px;background:var(--surface);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.governance-card:hover{transform:translateY(-4px);border-color:var(--blue-line);box-shadow:var(--shadow)}
+.governance-card>span,.ai-role{color:var(--blue);font:700 9px var(--mono);letter-spacing:.1em}
+.governance-card h3{margin:24px 0 9px;font-size:18px;line-height:1.25;letter-spacing:-.03em}
+.governance-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.governance-dark-section{padding:90px 0;background:#071a35;color:#f6f8fc}
+.governance-dark-section .eyebrow{color:#9bb0d0}
+.governance-dark-section .section-title{color:#f6f8fc}
+.governance-dark-section .section-title em{color:#82aaff}
+.governance-section-lede{max-width:480px;color:#a9b8d6;font-size:15px;line-height:1.85}
+.governance-two-col{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:start}
+.governance-detail-list{display:grid}
+.governance-detail-list>div{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:19px 0;border-top:1px solid rgba(169,184,214,.2)}
+.governance-detail-list>div:first-child{border-top:0}
+.governance-detail-list>div>b{color:#82aaff;font:12px var(--mono)}
+.governance-detail-list strong,.governance-detail-list small{display:block}
+.governance-detail-list strong{margin-bottom:5px;font-size:15px}
+.governance-detail-list small{color:#a9b8d6;font-size:12px;line-height:1.7}
+.governance-ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.governance-ai-grid article{padding:23px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.governance-ai-grid h3{margin:20px 0 8px;font-size:20px;letter-spacing:-.03em}
+.governance-ai-grid p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.governance-public-note,.governance-boundary{margin:20px 0 0;padding:17px 19px;border-left:3px solid var(--blue);background:var(--blue-soft);color:var(--muted);font-size:12px;line-height:1.85}
+.client-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.client-flow article{min-height:180px;padding:18px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.client-flow article>span{display:grid;place-items:center;width:33px;height:33px;border:1px solid var(--blue-line);border-radius:50%;color:var(--blue);font:10px var(--mono)}
+.client-flow h3{margin:17px 0 7px;font-size:15px}
+.client-flow p{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
+.governance-transparency{padding:88px 0;background:var(--surface-soft)}
+.transparency-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:65px}
+.transparency-grid .section-title{font-size:clamp(28px,4vw,46px)}
+.transparency-grid>div:last-child p{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.9}
+.transparency-grid .text-link{display:inline-block;margin-top:10px}
+.governance-contact{padding:67px 0;background:var(--paper)}
+.governance-contact-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.governance-contact h2{max-width:660px;margin:0;font-size:clamp(28px,4vw,45px);line-height:1.13;letter-spacing:-.045em}
+.governance-contact h2 em{color:var(--blue);font-style:normal}
+.governance-contact .eyebrow{margin-bottom:14px}
+.governance-page .footer-bottom a{color:var(--blue);text-decoration:none}
+.governance-page .footer-bottom a:hover{text-decoration:underline}
+@media(max-width:1050px){.governance-nav{gap:10px}.governance-nav a{font-size:11px}.governance-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.client-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.governance-hero{padding:65px 0}.governance-hero-grid,.governance-section-heading,.governance-two-col,.transparency-grid{grid-template-columns:1fr;gap:25px}.governance-stamp{max-width:310px}.governance-principles,.governance-ai-section,.governance-client-section,.governance-dark-section,.governance-transparency{padding:62px 0}.governance-ai-grid{grid-template-columns:1fr}.client-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.governance-contact-inner{align-items:flex-start;flex-direction:column}.governance-page .header-inner{flex-wrap:wrap}.governance-nav{display:none}}
+@media(max-width:480px){.governance-card-grid,.client-flow{grid-template-columns:1fr}.governance-card,.client-flow article{min-height:auto}.governance-hero-actions{align-items:stretch;flex-direction:column}.governance-hero-actions .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.governance-card{transition:none}.governance-card:hover{transform:none}}
