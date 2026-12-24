@@ -170,4 +170,24 @@ require(".method-step:hover" in reference_css and ".method-step.is-active" in re
 require(".linux-terminal-form:focus-within" in reference_css and ".terminal-command-entry" in reference_css, "interactive terminal styling is missing")
 require("filter:blur(4px)" in reference_css and "prefers-reduced-motion:reduce" in reference_css, "pop-up motion or reduced-motion fallback is missing")
 
-print("PASS: anchors, assets, selected project previews, typed Linux terminal, tactile method map, project briefs, palettes, motion and JavaScript syntax")
+# Public governance page: verify local assets, transparent claims and publication boundary.
+governance_path = ROOT / "governance/index.html"
+governance_css_path = ROOT / "governance/governance.css"
+require(governance_path.is_file(), "public governance page is missing")
+require(governance_css_path.is_file(), "public governance stylesheet is missing")
+governance_html = governance_path.read_text(encoding="utf-8")
+governance_css = governance_css_path.read_text(encoding="utf-8")
+governance_ids = re.findall(r'\bid="([^"]+)"', governance_html)
+require(len(governance_ids) == len(set(governance_ids)), "governance page contains duplicate IDs")
+governance_anchors = re.findall(r'href="#([^"]+)"', governance_html)
+require(all(anchor in governance_ids for anchor in governance_anchors), "governance page contains a broken in-page link")
+require('rel="canonical"' in governance_html and '/governance/' in governance_html, "governance canonical URL is missing")
+require('../assets/css/site.css' in governance_html and 'governance.css' in governance_html, "governance page must use local studio styles")
+require('href="governance/"' in html, "studio homepage must link to public governance")
+require('Evidence over claims' in governance_html and 'not a certification' in governance_html.lower(), "public governance accuracy language is missing")
+require('written authorisation' in governance_html.lower(), "public security authorisation commitment is missing")
+require('financial controls' in governance_html.lower() and 'maintained separately' in governance_html.lower(), "internal policy boundary is missing")
+require(not re.search(r'<script\b|<form\b|https?://(?!josephchitalu2\.github\.io)', governance_html, re.I), "governance page must not add scripts, forms or remote dependencies")
+require('.governance-hero' in governance_css and '@media(prefers-reduced-motion:reduce)' in governance_css, "governance responsive/reduced-motion styles are missing")
+
+print("PASS: anchors, assets, selected project previews, typed Linux terminal, tactile method map, governance page, project briefs, palettes, motion and JavaScript syntax")
