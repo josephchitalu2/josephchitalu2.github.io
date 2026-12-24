@@ -12,6 +12,7 @@ The studio works across practical software development, cybersecurity, infrastru
 - **Selected work:** demonstrations, tools, prototypes, research programmes and design baselines, each labelled by its actual maturity.
 - **Engineering method:** a repeatable process from problem definition to verification and operation.
 - **Standards and references:** frameworks that inform the work, without implying certification or blanket compliance.
+- **Governance & standards:** public commitments for engineering quality, security, privacy, responsible AI and client engagement at [`/governance/`](https://josephchitalu2.github.io/governance/). Internal approval matrices, personnel records, client agreements and security procedures are not published.
 - **The founder:** Joseph Chitalu's background, practical experience and direction.
 
 ## Project status language
